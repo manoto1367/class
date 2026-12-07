@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نصب برنامه</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/favicon-32.png"><meta name="theme-color" content="#6d4aff">
+<style>body{margin:0;font:16px/1.9 Vazirmatn,Tahoma,sans-serif;background:#10141c;color:#e8ecf5;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
+.c{max-width:460px;background:#1a2030;border:1px solid #2c3448;border-radius:20px;padding:26px;text-align:center}img{width:112px;height:112px}
+button{font:inherit;border:0;border-radius:12px;padding:12px 26px;color:#fff;background:linear-gradient(135deg,#6d4aff,#14b8a6);cursor:pointer;margin:10px 0}
+ol{text-align:right;padding-right:22px;color:#aab3c8}a{color:#7fe3d6}</style></head><body><div class="c">
+<img src="assets/icons/icon-192.png" alt=""><h2>پنل مدرسه</h2><p>برنامه را مثل یک اپ روی دستگاهتان نصب کنید.</p>
+<button id="b" hidden>نصب برنامه</button><p id="m"></p>
+<ol><li>اندروید (کروم): منو ⋮ ← «نصب برنامه» یا «افزودن به صفحه اصلی»</li><li>آیفون (سافاری): دکمهٔ اشتراک‌گذاری ← «Add to Home Screen»</li><li>ویندوز/مک (کروم یا اج): آیکون نصب در نوار آدرس</li></ol>
+<p><a href="./">ورود به برنامه</a></p></div>
+<script>let d;addEventListener('beforeinstallprompt',e=>{e.preventDefault();d=e;b.hidden=false});
+b.onclick=async()=>{d.prompt();await d.userChoice;b.hidden=true};
+addEventListener('appinstalled',()=>m.textContent='نصب شد ✅');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body></html>
